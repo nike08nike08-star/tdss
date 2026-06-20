@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>토닥쌤 - 교사 마음 안정화 가이드</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro-panel" aria-labelledby="app-title">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">ㅌ</div>
+          <div>
+            <p class="eyebrow">Todac-SSAM</p>
+            <h1 id="app-title">토닥쌤</h1>
+          </div>
+        </div>
+        <p class="lead">
+          선생님, 지금 마음이 어떠신가요? 가장 가까운 상태를 하나만 골라주세요.
+        </p>
+        <div class="notice">
+          이 서비스는 순간적인 안정화를 돕는 안내입니다. 위험하거나 버티기 어렵다면
+          가까운 사람, 학교 지원 체계, 전문기관에 즉시 도움을 요청해주세요.
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="마음 안정화 도구">
+        <div class="symptom-grid" id="symptomGrid">
+          <button class="symptom-card" type="button" data-symptom="anxiety">
+            <span class="card-icon" aria-hidden="true">◎</span>
+            <span class="card-title">심장이 뛰고 불안해요</span>
+            <span class="card-copy">호흡이 가쁘고 몸이 긴장될 때</span>
+          </button>
+          <button class="symptom-card" type="button" data-symptom="anger">
+            <span class="card-icon" aria-hidden="true">▣</span>
+            <span class="card-title">화가 나고 가슴이 답답해요</span>
+            <span class="card-copy">말이 올라오거나 열감이 느껴질 때</span>
+          </button>
+          <button class="symptom-card" type="button" data-symptom="sadness">
+            <span class="card-icon" aria-hidden="true">◌</span>
+            <span class="card-title">무기력하고 눈물이 나요</span>
+            <span class="card-copy">기운이 빠지고 혼자 남은 느낌일 때</span>
+          </button>
+        </div>
+
+        <section class="guide-panel" id="guidePanel" hidden>
+          <div class="guide-header">
+            <div>
+              <p class="eyebrow" id="methodLabel">안정화 가이드</p>
+              <h2 id="guideTitle">잠시 멈추기</h2>
+            </div>
+            <button class="icon-button" id="resetButton" type="button" aria-label="처음으로 돌아가기">
+              ×
+            </button>
+          </div>
+
+          <div class="guide-layout">
+            <div class="script-box" aria-live="polite">
+              <p id="guideMessage"></p>
+              <ol id="stepList"></ol>
+            </div>
+
+            <div class="timer-box">
+              <div class="breath-orb" id="breathOrb" aria-hidden="true">
+                <span id="timerCount">0</span>
+              </div>
+              <p class="phase-label" id="phaseLabel">준비</p>
+              <div class="timer-controls">
+                <button class="primary-button" id="startButton" type="button">시작</button>
+                <button class="secondary-button" id="nextButton" type="button">다음 단계</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="chat-panel" aria-labelledby="chat-title">
+          <div>
+            <p class="eyebrow">긴급 상태 확인</p>
+            <h2 id="chat-title">한 문장으로 적어도 괜찮아요</h2>
+          </div>
+          <div class="input-row">
+            <input
+              id="freeText"
+              type="text"
+              autocomplete="off"
+              placeholder="예: 지금 너무 숨이 차요"
+              aria-label="현재 상태 입력"
+            />
+            <button class="secondary-button" id="checkButton" type="button">확인</button>
+          </div>
+          <p class="helper-text" id="inputFeedback">
+            버튼을 고르기 어렵다면 적어주세요. 위험 신호가 있으면 도움 정보를 먼저 보여드릴게요.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="crisisModal" role="dialog" aria-modal="true" aria-labelledby="crisisTitle" hidden>
+      <div class="modal">
+        <h2 id="crisisTitle">지금은 혼자 견디지 않아도 됩니다</h2>
+        <p>
+          자해나 극단적 선택이 떠오른다면 안정화 연습보다 즉각적인 연결이 우선입니다.
+          주변의 믿을 수 있는 사람에게 지금 상태를 알리고, 아래 연락처로 도움을 요청해주세요.
+        </p>
+        <ul class="help-list">
+          <li>자살예방상담전화: <strong>109</strong></li>
+          <li>응급 상황: <strong>119</strong> 또는 <strong>112</strong></li>
+          <li>지역 교원치유지원센터 또는 학교 관리자에게 즉시 연락</li>
+        </ul>
+        <button class="primary-button" id="closeModalButton" type="button">확인했어요</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
